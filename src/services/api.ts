@@ -1,15 +1,16 @@
-import axios from "axios";
+import axios from 'axios';
 
-const login = (username: string, password: string) => {
-    const url = "http://localhost:8080/api/login";
-    return axios.post(url, {
-        username,
-        password
-    });
+const createUser = async () => {
+    try {
+        const res = await axios.post('http://localhost:8080/api/...', {
+            name: 'Test User',
+            email: 'test@mail.com',
+            address: '123 Street'
+        });
+        console.log('Created:', res.data);
+    } catch (err) {
+        console.error('Error creating user:', err);
+    }
+};
 
-
-}
-
-export default {
-    login
-}
+export { createUser };

@@ -6,8 +6,9 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router";
-import HomePage from './pages/home.tsx';
-import UserPage from './pages/UserPage.tsx';
+import HomePage from '@/pages/home.tsx';
+import UserPage from '@/pages/user.tsx';
+import RegisterPage from '@/pages/register.tsx';
 
 const router = createBrowserRouter([
   {
@@ -15,10 +16,11 @@ const router = createBrowserRouter([
     element: <App />,
     children: [
       { index: true, element: <HomePage /> },
-      { path: "user", element: <UserPage /> },
+      { path: "users", element: <UserPage /> },
     ]
 
   },
+  { path: 'register', element: <RegisterPage /> }
 ]);
 createRoot(document.getElementById('root')!).render(
 
